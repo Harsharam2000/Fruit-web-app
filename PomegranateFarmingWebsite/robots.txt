@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Block common sensitive paths if you want to keep them private
+# Disallow: /uploads/
+# Disallow: /api/

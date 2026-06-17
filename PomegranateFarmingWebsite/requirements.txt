@@ -2,3 +2,4 @@ pypdf>=3.0
 Flask>=2.0
 gunicorn>=20.0
 Flask-Limiter>=2.0
+Pillow>=10.0

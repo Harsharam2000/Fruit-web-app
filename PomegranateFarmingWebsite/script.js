@@ -1891,5 +1891,14 @@ siteNav.addEventListener("click", (event) => {
   }
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteNav.classList.contains("open")) {
+    siteNav.classList.remove("open");
+    header.classList.remove("menu-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.focus();
+  }
+});
+
 // Initial Render
 renderPlanner("new", "water");

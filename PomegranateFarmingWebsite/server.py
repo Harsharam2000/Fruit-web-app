@@ -3,11 +3,13 @@ import time
 import json
 from flask import Flask, request, jsonify, send_from_directory, abort
 from werkzeug.utils import secure_filename
+from werkzeug.exceptions import RequestEntityTooLarge
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import logging
 import re
-from database import fetch_pdf_pages, get_pdf_page
+from PIL import Image, UnidentifiedImageError
+from database import fetch_pdf_pages, get_pdf_page, init_db
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
@@ -15,12 +17,18 @@ DATA_FOLDER = os.path.join(BASE_DIR, "data")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # 5 MB
 
+class Config:
+    UPLOAD_FOLDER = UPLOAD_FOLDER
+    MAX_CONTENT_LENGTH = MAX_CONTENT_LENGTH
+    ALLOWED_EXTENSIONS = ALLOWED_EXTENSIONS
+    DEBUG = os.environ.get("FLASK_DEBUG", "0") == "1"
+    ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "")
+
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(DATA_FOLDER, exist_ok=True)
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
-app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
+app.config.from_object(Config)
 
 # Rate limiter (basic)
 # Create Limiter without passing the app positionally to avoid signature changes
@@ -42,17 +50,53 @@ NAME_RE = re.compile(r"^[\w\s\-\.]{1,100}$", re.UNICODE)
 LOCATION_RE = re.compile(r"^[\w\s\,\-\.]{1,100}$", re.UNICODE)
 
 
-# Simple CORS for local dev
+# Simple CORS helper
 @app.after_request
 def add_cors_headers(response):
-    response.headers["Access-Control-Allow-Origin"] = "*"
+    allowed_origins = app.config.get("ALLOWED_ORIGINS", "")
+    origin = request.headers.get("Origin")
+    if not allowed_origins and app.debug:
+        allowed_origins = "*"
+
+    if allowed_origins == "*":
+        response.headers["Access-Control-Allow-Origin"] = "*"
+    elif origin:
+        allowed = [value.strip() for value in allowed_origins.split(",") if value.strip()]
+        if origin in allowed:
+            response.headers["Access-Control-Allow-Origin"] = origin
+
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data: blob:; "
+        "connect-src 'self'; "
+        "frame-ancestors 'self'; "
+        "base-uri 'self';"
+    )
     return response
 
 
 def allowed_file(filename):
-    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in app.config["ALLOWED_EXTENSIONS"]
+
+
+def verify_image_file(file_storage):
+    try:
+        file_storage.stream.seek(0)
+        image = Image.open(file_storage.stream)
+        image.verify()
+        file_storage.stream.seek(0)
+        return True
+    except (UnidentifiedImageError, OSError):
+        return False
 
 
 @app.route("/api/upload", methods=["POST"])
@@ -65,6 +109,9 @@ def upload_file():
         return jsonify({"error": "no selected file"}), 400
     if not allowed_file(file.filename):
         return jsonify({"error": "file type not allowed"}), 400
+    if not verify_image_file(file):
+        return jsonify({"error": "invalid or corrupted image file"}), 400
+
     filename = secure_filename(file.filename)
     timestamp = int(time.time())
     saved_name = f"{timestamp}-{filename}"
@@ -124,6 +171,11 @@ def contact():
     return jsonify({"status": "ok"}), 201
 
 
+@app.errorhandler(RequestEntityTooLarge)
+def request_entity_too_large(error):
+    return jsonify({"error": "file too large"}), 413
+
+
 # Database-backed PDF content API
 @app.route("/api/pdf-pages", methods=["GET"])
 def pdf_pages():
@@ -157,4 +209,4 @@ def static_proxy(path):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=app.config["DEBUG"])

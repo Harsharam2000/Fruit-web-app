@@ -75,7 +75,16 @@ docker run -p 5000:5000 pomegranate-farm
 
 Security notes:
 
-- The backend now includes basic rate-limiting via `Flask-Limiter` and simple input validation to reduce spam. These are basic protections — consider adding authentication, CSRF protection, and HTTPS termination at the reverse proxy in production.
+- The backend now includes basic rate-limiting via `Flask-Limiter` and simple image validation to reduce unsafe uploads. These are basic protections — consider adding authentication, CSRF protection, and HTTPS termination at the reverse proxy in production.
+- For production, run with `FLASK_DEBUG=0` and set `ALLOWED_ORIGINS` to your application domain(s) instead of allowing all origins.
+- A `robots.txt` file has been added to the project root for search engine crawling guidance.
+
+## Configuration
+
+The Flask app reads these environment variables:
+
+- `FLASK_DEBUG=0` or `1` — disable debug mode in production.
+- `ALLOWED_ORIGINS=example.com,https://app.example.com` — restrict CORS to trusted domains.
 
 
 ## Notes
