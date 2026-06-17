@@ -1531,6 +1531,76 @@ const soilDatabase = {
       te: "నీరు 24 గంటల కంటే ఎక్కువ నిల్వ ఉండకుండా చూసుకోండి. నాటే పిట్లలో ఇసుక లేదా మొరపమట్టి కలపండి. వర్షాల తర్వాత వేరు కుళ్ళు తెగులుపై నిఘా ఉంచండి."
     }
   },
+  red_yellow: {
+    score: 75,
+    status: "warning",
+    desc: {
+      en: "<strong>Red & Yellow Soil is Moderately Suitable</strong>. It is often acidic with low organic matter but can support orchards after liming and compost applications.",
+      hi: "<strong>लाल और पीली मिट्टी मध्यम उपयुक्त है</strong। यह अक्सर अम्लीय होती है और जैविक पदार्थ कम होते हैं, लेकिन चूना और खाद डालने से अच्छी होती है।",
+      te: "<strong>చెవులు & పసుపు నేల మధ్యస్థం అనుకూలం</strong>. ఇది సాధారణంగా ఆమ్లీయంగా ఉంటుంది మరియు సేంద్రీయ పదార్థం తక్కువగా ఉంటుంది, కానీ చుందునే మరియు కంపోస్ట్‌తో మెరుగుపరచవచ్చు."
+    },
+    advice: {
+      en: "Apply lime or gypsum to correct acidity. Add well-rotted compost and green manure before planting. Maintain mulching to keep moisture steady.",
+      hi: "अम्लता सुधारने के लिए चूना या जिप्सम लगाएं। रोपी के पहले भुनी हुई खाद और हरी खाद मिलाएं। नमी बनाए रखने के लिए मल्चिंग रखें।",
+      te: "ఆమ్లతను సరిచేయటానికి చుండును లేదా జిప్సమ్ ఉపయోగించండి. నాటే ముందు బాగా జ్వలించిన కంపోస్ట్ మరియు బడి ఎరువు వేసుకోండి. తేమను స్థిరంగా ఉంచడానికి మల్చ్ చేయండి."
+    }
+  },
+  laterite: {
+    score: 65,
+    status: "warning",
+    desc: {
+      en: "<strong>Laterite Soil is Challenging</strong>. It is low in nutrients and has poor water retention, requiring strong soil building before planting.",
+      hi: "<strong>लेटाइलाइट मिट्टी चुनौतीपूर्ण है</strong। यह पोषक तत्वों में कम और जलधारण में कमजोर है, इसलिए रोपण से पहले मजबूती से सुधार करना आवश्यक है।",
+      te: "<strong>లేట్రైట् నేల సవాల్</strong>. ఇది పోషకాల లోపం మరియు నీటి నిల్వ తక్కువగా ఉంటుంది, కాబట్టి నాటే ముందు మట్టిని బాగా ముడిపెట్టాలి."
+    },
+    advice: {
+      en: "Construct deep pits filled with a balanced soil-murrum mix and organic manure. Use drip irrigation and add biofertilizers to improve structure and moisture retention.",
+      hi: "गहरे गड्ढे बनाएं और उन्हें संतुलित मिट्टी-मुरूम मिश्रण व जैविक खाद से भरें। ड्रिप सिंचाई का उपयोग करें और संरचना व नमी बनाए रखने के लिए बायोफर्टिलाइजर डालें।",
+      te: "మందంగా చీలే గుంతలు తయారుచేసి వాటిలో సమతుల్య మట్టి-మొరప మిశ్రమం మరియు సేంద్రీయ ఎరువులు నింపండి. డ్రిప్ నీటి పంపిణీ ఉపయోగించి జివోఎరువులను చేర్చండి."
+    }
+  },
+  alluvial: {
+    score: 90,
+    status: "success",
+    desc: {
+      en: "<strong>Alluvial Soil is Very Suitable</strong>. Common in river plains, it is fertile and responds well to irrigation and organic matter additions.",
+      hi: "<strong>अलुवियल मिट्टी बहुत उपयुक्त है</strong। नदी की घाटियों में आम, यह उपजाऊ होती है और सिंचाई व जैविक पदार्थ डालने पर अच्छी होती है।",
+      te: "<strong>ఆలువియల్ నేల చాలా అనుకూలం</strong>. నది కొలమానాలలో సాధారణమైనది, ఇది సారవరంగా ఉంటుంది మరియు నీరుపారుదల మరియు సేంద్రీయ పదార్థాలతో బాగా స్పందిస్తుంది."
+    },
+    advice: {
+      en: "Maintain good drainage with raised beds or ridges. Keep applying organic compost and monitor moisture to avoid temporary waterlogging after heavy rains.",
+      hi: "उठी हुई क्यारियों या दरारों से अच्छी जल निकासी बनाए रखें। जैविक खाद लगाते रहें और भारी बारिश के बाद अस्थायी जलभराव पर नजर रखें।",
+      te: "ఎత్తైన బెడ్స్ లేదా రిడ్జ్‌లతో మంచి డ్రైనేజ్ ఉంచండి. సేంద్రీయ కంపోస్ట్ ను తరచూ వాడండి మరియు భారీ వర్షాల తర్వాత నీటి నిల్వని గమనించండి."
+    }
+  },
+  saline_alkaline: {
+    score: 50,
+    status: "danger",
+    desc: {
+      en: "<strong>Saline / Alkaline Soil is Stressful</strong>. Salt accumulation harms young roots and can reduce fruit set if not corrected.",
+      hi: "<strong>लवणीय / क्षारीय मिट्टी तनावपूर्ण है</strong। नमक संचय युवा जड़ों को नुकसान पहुंचाता है और यदि सुधार न हो तो फसल घट सकती है।",
+      te: "<strong>ఉప్పు / శోధక నేల ఒత్తిడి కలిగించే</strong>. ఉప్పు నిల్వ యువ వేర్లను హానిచేస్తుంది మరియు సరిచేయకపోతే పండల తయారీ తగ్గిస్తుంది."
+    },
+    advice: {
+      en: "Leach salts with good-quality irrigation water. Apply gypsum and organic matter, and use raised planting mounds to keep roots drier.",
+      hi: "अच्छे पानी से नमक को धोएं। जिप्सम और जैविक पदार्थ मिलाएं, और जड़ों को सूखा रखने के लिए उठे हुए मुरूम बनाएं।",
+      te: "మంచి నాణ్యత నీటితో ఉప్పులను కడగండి. జిప్సమ్ మరియు సేంద్రీయ పదార్థం వేసి, వేర్లు పొడి ఉండేలా ఉన్నత మళ్లలను ఉపయోగించండి."
+    }
+  },
+  peaty_organic: {
+    score: 55,
+    status: "warning",
+    desc: {
+      en: "<strong>Peaty / Organic Soil is Moisture-Heavy</strong>. High organic content can lead to waterlogging and root suffocation if not drained properly.",
+      hi: "<strong>पीटी / जैविक मिट्टी अधिक नमी वाली होती है</strong। उच्च जैविक पदार्थ जलभराव और जड़ों की दम घुटने का कारण बन सकते हैं यदि ठीक से न निकाले जाएं।",
+      te: "<strong>పీటీ / సేంద్రీయ నేల తేమ ఎక్కువగా ఉంటుంది</strong>. అధిక సేంద్రీయ పదార్థం సరైన డ్రైనేజ్ లేకపోతే నీటి నిల్వకు మరియు వేర్ల సంకోచానికి దారితీయవచ్చు."
+    },
+    advice: {
+      en: "Improve drainage with raised beds and subsurface drains. Avoid planting in the lowest spots and add crushed brick or sand to reduce water retention.",
+      hi: "उठी बिस्तरों और भू-तल नालियों से जल निकासी सुधारें। सबसे निचले स्थानों पर न लगाएं और पानी पकड़ने को कम करने के लिए ईंट या रेत मिलाएं।",
+      te: "ఉప్పెన మళ్లలు మరియు భూగర్భ నాళాలతో డ్రైనేజ్ మెరుగుపరచండి. కిందివైపు స్థానాలలో పంటలు నాటకూడదు మరియు నీటిని నిలబడకుండా క్రష్ చేసిన ఇసుక లేదా రెత వాడాలి."
+    }
+  },
   black_cotton: {
     score: 45,
     status: "danger",
