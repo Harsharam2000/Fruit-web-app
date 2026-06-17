@@ -1,0 +1,4 @@
+pytest
+pytest-cov
+flake8
+playwright>=1.60.0

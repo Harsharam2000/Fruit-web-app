@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+# virtual env
+venv/
+.env
+.env.local
+.env.*.local
+# Editor
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build
+dist/
+build/
+
+# Images/cache
+*.log
+*.sqlite3
+
+# OS
+Thumbs.db
+*.bak
+
+# Coverage
+coverage/
+htmlcov/
+
+# Others
+*.env
+*.swp
+uploads/
+data/

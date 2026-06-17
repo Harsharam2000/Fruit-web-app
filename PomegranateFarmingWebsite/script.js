@@ -1012,11 +1012,18 @@ function changeLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll("[data-translate]").forEach((el) => {
     const key = el.getAttribute("data-translate");
-    if (translations[key] && translations[key][lang]) {
+    // Fallback: use requested language, otherwise fall back to English
+    const text = (translations[key] && (translations[key][lang] || translations[key]["en"])) || null;
+    if (text) {
       if (el.tagName === "OPTION") {
-        el.textContent = translations[key][lang];
+        el.textContent = text;
       } else {
-        el.innerHTML = translations[key][lang];
+        // Use textContent for safety where possible; preserve simple HTML where present
+        if (el.hasAttribute("data-html")) {
+          el.innerHTML = text;
+        } else {
+          el.textContent = text;
+        }
       }
     }
   });
@@ -1077,6 +1084,39 @@ function handleFile(file) {
     };
     reader.readAsDataURL(file);
     uploaderArea.querySelector("p").textContent = file.name;
+  }
+}
+
+// --- Network helpers (upload/contact) ---
+async function uploadImageToServer(file) {
+  if (!file) return null;
+  try {
+    const fd = new FormData();
+    fd.append("file", file);
+    const res = await fetch("/api/upload", { method: "POST", body: fd });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(txt || res.statusText);
+    }
+    const body = await res.json();
+    return body.url || null;
+  } catch (err) {
+    console.error("uploadImageToServer error:", err);
+    return null;
+  }
+}
+
+async function postContactToServer(payload) {
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return res;
+  } catch (err) {
+    console.error("postContactToServer error:", err);
+    throw err;
   }
 }
 
@@ -1562,7 +1602,7 @@ function setSeason(seasonName) {
 }
 
 // AI Scanner Form Logic
-btnScan.addEventListener("click", () => {
+btnScan.addEventListener("click", async () => {
   if (!uploadedFile) {
     // Fallback: If no photo is uploaded, simulate scanning with a default demo photo
     uploadedFile = new File([""], "verification-mobile.png", {type: "image/png"});
@@ -1580,7 +1620,7 @@ btnScan.addEventListener("click", () => {
   let progress = 0;
   scanProgressBar.style.width = "0%";
   
-  const interval = setInterval(() => {
+  const interval = setInterval(async () => {
     progress += 5;
     scanProgressBar.style.width = `${progress}%`;
     
@@ -1592,14 +1632,30 @@ btnScan.addEventListener("click", () => {
       scanProgressContainer.style.display = "none";
       previewContainer.classList.remove("scanner-active");
       btnScan.disabled = false;
-      
+
+      // Try uploading image to server (non-blocking safe)
+      let uploadedUrl = null;
+      if (uploadedFile && uploadedFile.size && uploadedFile.type.startsWith("image/")) {
+        formNote.textContent = currentLang === "hi" ? "उपलोड हो रहा है..." : (currentLang === "te" ? "అప్‌లోడ్ చేస్తున్నారు..." : "Uploading...");
+        try {
+          uploadedUrl = await uploadImageToServer(uploadedFile);
+        } catch (e) {
+          console.warn("upload failed", e);
+        }
+        if (uploadedUrl) {
+          formNote.textContent = currentLang === "hi" ? "फ़ोटो अपलोड हो गई है" : (currentLang === "te" ? "ఫోటో అప్‌లోడ్ అయింది" : "Photo uploaded");
+        } else {
+          formNote.textContent = currentLang === "hi" ? "फ़ोटो अपलोड विफल — लोकल व्यू प्रदर्शित" : (currentLang === "te" ? "ఫోటో అప్‌లోడ్ విఫలమైంది" : "Photo upload failed — using local preview");
+        }
+      }
+
       // Compute and Display Diagnostic Outcomes
-      runDiagnosis();
+      runDiagnosis(uploadedUrl);
     }
   }, 100);
 });
 
-function runDiagnosis() {
+function runDiagnosis(uploadedUrl) {
   const location = symptomLocationSelect.value;
   const type = symptomTypeSelect.value;
   
@@ -1610,6 +1666,21 @@ function runDiagnosis() {
   // Populate result elements
   diagTitle.innerHTML = data.title[currentLang];
   diagDescription.innerHTML = data.desc[currentLang];
+
+  // If an uploaded image URL exists, show a small link to the uploaded photo
+  const existingLink = document.getElementById("diag-image-link");
+  if (existingLink) existingLink.remove();
+  if (uploadedUrl) {
+    const link = document.createElement("a");
+    link.id = "diag-image-link";
+    link.href = uploadedUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.display = "block";
+    link.style.marginTop = "8px";
+    link.textContent = currentLang === "hi" ? "अपलोड की गई फोटो देखें" : (currentLang === "te" ? "అప్‌లోడ్ చేసిన ఫోటో చూడండి" : "View uploaded photo");
+    diagDescription.parentNode.insertBefore(link, diagDescription.nextSibling);
+  }
   
   // Badges
   diagBadges.replaceChildren();
@@ -1695,26 +1766,107 @@ advisorForm.addEventListener("submit", (e) => {
   advisorResultPanel.scrollIntoView({ behavior: "smooth" });
 });
 
-// Contact Form Submit
-contactForm.addEventListener("submit", (event) => {
+// Contact Form Submit — now posts to backend and copies prepared message
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(contactForm);
-  const name = data.get("name").trim();
-  const location = data.get("location").trim();
-  const need = document.getElementById("f-need").options[document.getElementById("f-need").selectedIndex].text;
-  const message = data.get("message").trim();
+  const name = (data.get("name") || "").trim();
+  const location = (data.get("location") || "").trim();
+  const need = data.get("need") || document.getElementById("f-need").value;
+  const message = (data.get("message") || "").trim();
 
+  if (!name || !location || !message) {
+    formNote.textContent = currentLang === "hi" ? "नाम, स्थान और संक्षिप्त विवरण आवश्यक हैं।" : (currentLang === "te" ? "పేరు, ప్రదేశం మరియు సమాచారం అవసరం" : "Name, location and message are required.");
+    return;
+  }
+
+  const payload = { name, location, need, message };
+
+  try {
+    const res = await postContactToServer(payload);
+    if (res.ok) {
+      formNote.textContent = currentLang === "hi" ? "संदेश भेज दिया गया (स्थानीय रिकॉर्ड)।" : (currentLang === "te" ? "సందేశం సర్వర్‌కి పంపబడింది" : "Message sent (local record)");
+      contactForm.reset();
+    } else {
+      const txt = await res.text();
+      formNote.textContent = currentLang === "hi" ? `सर्वर त्रुटि: ${txt}` : (currentLang === "te" ? `సర్వర్ తప్పిదం: ${txt}` : `Server error: ${txt}`);
+    }
+  } catch (err) {
+    formNote.textContent = currentLang === "hi" ? "नेटवर्क त्रुटि: संदेश स्थानीय रूप से तैयार किया गया।" : (currentLang === "te" ? "నెట్‌వర్క్ లోపం: సందేశం స్థానికంగా సిద్ధం చేశారు" : "Network error: prepared message copied locally.");
+  }
+
+  // Also prepare a copy-ready message on the clipboard for quick sharing
   const prepared = [
     `Farmer: ${name}`,
     `Location: ${location}`,
     `Need: ${need}`,
     message ? `Details: ${message}` : "Details: Please inspect the orchard and suggest next steps."
   ].join(" | ");
+  if (navigator.clipboard) navigator.clipboard.writeText(prepared).catch(() => {});
+});
 
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(prepared).catch(() => {});
+const pdfList = document.getElementById("pdf-list");
+const pdfDetail = document.getElementById("pdf-detail");
+const btnLoadPdfPages = document.getElementById("btn-load-pdf-pages");
+const pdfPageNumber = document.getElementById("pdf-page-number");
+const btnLoadPage = document.getElementById("btn-load-page");
+
+async function loadPdfPages() {
+  try {
+    const res = await fetch("/api/pdf-pages");
+    if (!res.ok) throw new Error("Failed to fetch pages");
+    const data = await res.json();
+    pdfList.innerHTML = data.pages
+      .map(
+        (page) =>
+          `<article class="pdf-card"><h3>Page ${page.page_number}</h3><pre>${escapeHtml(
+            page.text.slice(0, 400)
+          )}</pre><button class="button secondary" data-page="${page.page_number}">View full page</button></article>`
+      )
+      .join("");
+  } catch (err) {
+    pdfList.innerHTML = `<p class="error">Unable to load PDF pages: ${err.message}</p>`;
   }
-  formNote.textContent = currentLang === "te" ? "సందేశం సిద్ధం చేసి క్లిప్బోర్డ్ లో కాపీ చేయబడింది! మీ వ్యవసాయ అధికారికి పంపవచ్చు." : (currentLang === "hi" ? "संदेश तैयार और क्लिपबोर्ड पर कॉपी किया गया! आप साझा कर सकते हैं।" : "Message prepared and copied to clipboard! You can share it with your local horticulture officer.");
+}
+
+async function loadPdfPage(pageNumber) {
+  if (!pageNumber) return;
+  try {
+    const res = await fetch(`/api/pdf-page/${pageNumber}`);
+    if (!res.ok) throw new Error("Page not found");
+    const page = await res.json();
+    pdfDetail.innerHTML = `<article class="pdf-full-page"><h3>Page ${page.page_number}</h3><pre>${escapeHtml(page.text)}</pre></article>`;
+  } catch (err) {
+    pdfDetail.innerHTML = `<p class="error">Unable to load page: ${err.message}</p>`;
+  }
+}
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+btnLoadPdfPages?.addEventListener("click", (event) => {
+  event.preventDefault();
+  loadPdfPages();
+});
+
+btnLoadPage?.addEventListener("click", (event) => {
+  event.preventDefault();
+  const pageNumber = parseInt(pdfPageNumber.value, 10);
+  loadPdfPage(pageNumber);
+});
+
+pdfList?.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-page]");
+  if (button) {
+    const pageNumber = parseInt(button.dataset.page, 10);
+    loadPdfPage(pageNumber);
+  }
 });
 
 // Header Scrolled effect

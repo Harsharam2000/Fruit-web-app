@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header class="site-header" data-header>
       <a class="brand" href="#top" aria-label="Pomegranate Hub home">
         <span class="brand-mark">PH</span>
@@ -605,6 +606,27 @@
           <button class="button primary" type="submit" data-translate="btnPrepareMsg">Prepare Copy-Ready Message</button>
           <p class="form-note" data-form-note></p>
         </form>
+      </section>
+
+      <!-- PDF Knowledge Base -->
+      <section class="pdf-database" id="pdf-database" aria-labelledby="pdf-database-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="pdfDataEyebrow">PDF Knowledge Base</p>
+          <h2 id="pdf-database-title" data-translate="pdfDataTitle">Imported PDF Pages</h2>
+          <p data-translate="pdfDataDesc">Browse the imported page text from the Hightech Pomegranate Production Practices PDF.</p>
+        </div>
+
+        <div class="pdf-controls">
+          <button class="button secondary" id="btn-load-pdf-pages" data-translate="btnLoadPdfPages">Load PDF Pages</button>
+          <label>
+            <span data-translate="lblPageNumber">Page number</span>
+            <input type="number" id="pdf-page-number" min="1" placeholder="1" />
+            <button class="button primary" id="btn-load-page" type="button" data-translate="btnLoadPage">Load Page</button>
+          </label>
+        </div>
+
+        <div class="pdf-list" id="pdf-list"></div>
+        <div class="pdf-detail" id="pdf-detail"></div>
       </section>
     </main>
 
