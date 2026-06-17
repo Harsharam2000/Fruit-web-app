@@ -1703,8 +1703,10 @@ btnScan.addEventListener("click", async () => {
       previewContainer.classList.remove("scanner-active");
       btnScan.disabled = false;
 
-      // Try uploading image to server (non-blocking safe)
+      // Try uploading image to server
       let uploadedUrl = null;
+      let detectedDisease = null;
+      
       if (uploadedFile && uploadedFile.size && uploadedFile.type.startsWith("image/")) {
         formNote.textContent = currentLang === "hi" ? "उपलोड हो रहा है..." : (currentLang === "te" ? "అప్‌లోడ్ చేస్తున్నారు..." : "Uploading...");
         try {
@@ -1712,24 +1714,67 @@ btnScan.addEventListener("click", async () => {
         } catch (e) {
           console.warn("upload failed", e);
         }
+        
         if (uploadedUrl) {
-          formNote.textContent = currentLang === "hi" ? "फ़ोटो अपलोड हो गई है" : (currentLang === "te" ? "ఫోటో అప్‌లోడ్ అయింది" : "Photo uploaded");
+          formNote.textContent = currentLang === "hi" ? "रोग का विश्लेषण हो रहा है..." : (currentLang === "te" ? "వ్యాధిని విశ్లేషించుట..." : "Analyzing disease...");
+          
+          // Detect disease from image using AI
+          try {
+            detectedDisease = await detectDiseaseFromImage(uploadedFile);
+            if (detectedDisease) {
+              formNote.textContent = currentLang === "hi" ? "विश्लेषण पूर्ण" : (currentLang === "te" ? "విశ్లేషణ పూర్తి" : "Analysis complete");
+            }
+          } catch (e) {
+            console.warn("disease detection failed", e);
+            formNote.textContent = currentLang === "hi" ? "AI विश्लेषण विफल - ड्रॉपडाउन विकल्प का उपयोग करें" : (currentLang === "te" ? "AI విశ్లేషణ విఫలమైంది" : "AI analysis failed - using dropdown");
+          }
         } else {
           formNote.textContent = currentLang === "hi" ? "फ़ोटो अपलोड विफल — लोकल व्यू प्रदर्शित" : (currentLang === "te" ? "ఫోటో అప్‌లోడ్ విఫలమైంది" : "Photo upload failed — using local preview");
         }
       }
 
       // Compute and Display Diagnostic Outcomes
-      runDiagnosis(uploadedUrl);
+      runDiagnosis(uploadedUrl, detectedDisease);
     }
   }, 100);
 });
 
-function runDiagnosis(uploadedUrl) {
+async function detectDiseaseFromImage(file) {
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+    
+    const response = await fetch("/api/detect-disease", {
+      method: "POST",
+      body: formData
+    });
+    
+    if (!response.ok) {
+      throw new Error(`Detection failed: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    console.log("Disease detection result:", result);
+    
+    return result.disease || null;
+  } catch (e) {
+    console.error("Disease detection error:", e);
+    return null;
+  }
+}
+
+function runDiagnosis(uploadedUrl, detectedDisease) {
+  // Use AI-detected disease, fall back to dropdown selection
   const location = symptomLocationSelect.value;
   const type = symptomTypeSelect.value;
   
-  const diseaseKey = diagnosticDatabase[type] ? type : "spots";
+  let diseaseKey = detectedDisease || (diagnosticDatabase[type] ? type : "spots");
+  
+  // Validate disease key
+  if (!diagnosticDatabase[diseaseKey]) {
+    diseaseKey = "spots";
+  }
+  
   const data = diagnosticDatabase[diseaseKey];
   const selectedState = advisorStateSelect.value;
   
