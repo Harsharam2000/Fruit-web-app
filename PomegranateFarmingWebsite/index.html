@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-translate="siteTitle">High-Tech Pomegranate Farming & Export Hub</title>
+    <meta
+      name="description"
+      content="Scientific guidelines for export-quality pomegranate production, based on ICAR-NRCP and MANAGE research. Spacing, irrigation, BBD eradication, and AnarNet export standards."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Pomegranate Hub home">
+        <span class="brand-mark">PH</span>
+        <span data-translate="brandName">Pomegranate Export Hub</span>
+      </a>
+
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav>
+        <a href="#planner" data-translate="navPlanner">Task Planner</a>
+        <a href="#ai-scanner" data-translate="navScanner">AI Scanner</a>
+        <a href="#essentials" data-translate="navEssentials">Establishment</a>
+        <a href="#soil-advisor" data-translate="navAdvisor">Soil Advisor</a>
+        <a href="#calendar" data-translate="navCalendar">Crop Regulation</a>
+        <a href="#tables" data-translate="navTables">Water & Nutrients</a>
+        <a href="#protection" data-translate="navProtection">Diseases & Pests</a>
+        <a href="#market" data-translate="navMarket">Export Ready</a>
+      </nav>
+
+      <div class="lang-selector-container">
+        <select class="lang-selector" id="lang-selector" aria-label="Select Language">
+          <option value="en">English (EN)</option>
+          <option value="hi">हिन्दी (HI)</option>
+          <option value="te">తెలుగు (TE)</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="assets/pomegranate-orchard-hero.png" alt="Pomegranate orchard with ripe fruit, drip irrigation, harvest crates, and a farmer checking trees" />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow" data-translate="heroEyebrow">ICAR-NRCP & MANAGE Export Guidelines</p>
+          <h1 id="hero-title" data-translate="heroTitle">Scientific Pomegranate Production for Premium Global Markets.</h1>
+          <p class="hero-copy" data-translate="heroCopy">
+            Deploy high-tech crop regulation, drip irrigation schedules, strict orchard sanitation, and residues-free management to qualify for APEDA AnarNet export certification.
+          </p>
+          <div class="hero-actions" aria-label="Primary website actions">
+            <a class="button primary" href="#planner" data-translate="heroBtnPlanner">Plan Farm Tasks</a>
+            <a class="button secondary" href="#protection" data-translate="heroBtnBBD">BBD 6-Step Program</a>
+          </div>
+        </div>
+        <div class="hero-strip" aria-label="Key farm priorities">
+          <div>
+            <strong data-translate="stripSoilTitle">Soil & Spacing</strong>
+            <span data-translate="stripSoilDesc">3-5% slope, pH 6.5–7.0 (tolerates 8.5). Spacing: 4.5m x 3.0m (Bhagwa) or 4.5m x 2.0m (High Density).</span>
+          </div>
+          <div>
+            <strong data-translate="stripWaterTitle">Water & Drip</strong>
+            <span data-translate="stripWaterDesc">Drip emitters: 1 to 6 by tree age. Peak requirements: Ambia 65-70 L/day, Hasta 44-54 L/day, Mrig 20-34 L/day.</span>
+          </div>
+          <div>
+            <strong data-translate="stripExportTitle">Export Quality</strong>
+            <span data-translate="stripExportDesc">Bhagwa variety, soft seeds, 100% pesticide residue-free (MRLs compliant), registered via AnarNet.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Farm Action Planner -->
+      <section class="planner-section" id="planner" aria-labelledby="planner-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="plannerEyebrow">Orchard Advisor</p>
+          <h2 id="planner-title" data-translate="plannerTitle">High-Tech Interactive Task Planner</h2>
+          <p data-translate="plannerDesc">
+            Select your orchard stage and immediate concern to get scientifically backed checklists featuring specific chemical dosages, bioformulations, and cultural operations.
+          </p>
+        </div>
+
+        <div class="planner">
+          <form class="planner-controls" data-planner-form>
+            <label>
+              <span data-translate="lblOrchardStage">Orchard stage</span>
+              <select name="stage" data-stage>
+                <option value="new" data-translate="optStageNew">New plantation (Pre-bearing, Year 1-2)</option>
+                <option value="flowering" data-translate="optStageFlowering">Bahar regulation & crop initiation</option>
+                <option value="fruiting" data-translate="optStageFruiting">Fruit development & protection</option>
+                <option value="harvest" data-translate="optStageHarvest">Harvest, export grading & rest period</option>
+              </select>
+            </label>
+            <label>
+              <span data-translate="lblMainConcern">Main concern</span>
+              <select name="concern" data-concern>
+                <option value="water" data-translate="optConcernWater">Water Management & Irrigation</option>
+                <option value="spots" data-translate="optConcernSpots">BBD (Bacterial Blight) & Fungal Spots</option>
+                <option value="borer" data-translate="optConcernBorer">Borers (Fruit, Stem, Shot-hole)</option>
+                <option value="cracking" data-translate="optConcernCracking">Physiological Disorders (Cracking, Sunburn)</option>
+                <option value="market" data-translate="optConcernMarket">Export Quality & AnarNet</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit" data-translate="btnGenerateChecklist">Generate Checklist</button>
+          </form>
+
+          <article class="planner-result" aria-live="polite" data-planner-result>
+            <p class="result-label" data-translate="lblChecklistResult">Recommended Checklist</p>
+            <h3 data-result-title>New plantation: water management</h3>
+            <ul data-result-list></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- AI Crop Scanner -->
+      <section class="scanner-section" id="ai-scanner" aria-labelledby="scanner-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="scannerEyebrow">Smart Diagnostics</p>
+          <h2 id="scanner-title" data-translate="scannerTitle">Crop Health AI Diagnosis & Remedy Engine</h2>
+          <p data-translate="scannerDesc">
+            Upload a photo of your affected pomegranate leaf, fruit, or stem. Our diagnostic engine simulates an agricultural tissue scan, checks regional risk anomalies, and suggests precise chemical/organic remedies.
+          </p>
+        </div>
+
+        <div class="scanner-grid">
+          <!-- Form / Inputs -->
+          <div class="scanner-form-card">
+            <!-- Drag and drop zone -->
+            <label data-translate="lblUploadPhoto">Upload Crop Photo</label>
+            <div class="uploader-area" id="uploader-area">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"></path>
+              </svg>
+              <p data-translate="dragDropText">Drag & drop photo here or click to browse</p>
+              <input type="file" id="file-input" class="file-input" accept="image/*" />
+            </div>
+
+            <!-- Preview and scan animations -->
+            <div class="preview-container" id="preview-container">
+              <img src="" alt="Crop scan preview" class="preview-image" id="preview-image" />
+              <div class="scan-bar" id="scan-bar"></div>
+            </div>
+            
+            <div class="scan-progress-bar-container" id="scan-progress-container">
+              <div class="scan-progress-bar" id="scan-progress-bar"></div>
+            </div>
+
+            <!-- Symptom checklist inputs -->
+            <label>
+              <span data-translate="lblSymptomLocation">Where is the symptom?</span>
+              <select id="symptom-location">
+                <option value="leaves" data-translate="optSymptomLeaves">Leaves</option>
+                <option value="fruit" data-translate="optSymptomFruit">Fruit</option>
+                <option value="stems" data-translate="optSymptomStems">Stems or Roots</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-translate="lblSymptomType">Visual Symptoms</span>
+              <select id="symptom-type">
+                <option value="spots" data-translate="optSymptomSpots">Oily dark spots with yellow halo</option>
+                <option value="yellowing" data-translate="optSymptomYellowing">Foliar yellowing / Wilting branches</option>
+                <option value="holes" data-translate="optSymptomHoles">Bored holes / Sawdust pellets / tunnels</option>
+                <option value="cracking" data-translate="optSymptomCracking">Rind cracking / sun scorched skin</option>
+                <option value="silvery" data-translate="optSymptomSilvery">Silvery patches / curled leaves</option>
+              </select>
+            </label>
+
+            <button type="button" class="button primary" id="btn-scan" data-translate="btnAnalyzeImage">Analyze Crop & Soil</button>
+          </div>
+
+          <!-- Diagnostic Outcome Panel -->
+          <div class="diagnosis-result-panel" id="diagnosis-result-panel">
+            <div class="diagnosis-header">
+              <div>
+                <span class="result-label" data-translate="lblDiagnosisResult">Scan Outcome</span>
+                <h3 id="diag-title">Diagnosed Condition</h3>
+                <div class="diagnosis-meta-badges" id="diag-badges">
+                  <!-- Badges populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <p class="description" id="diag-description">Symptom details...</p>
+
+            <h4 class="result-section-title" data-translate="lblPrecautionsTitle">Actionable Precautions</h4>
+            <ul class="precaution-list" id="diag-precautions">
+              <!-- Precautions populated by JS -->
+            </ul>
+
+            <h4 class="result-section-title" data-translate="lblTreatmentOptionsTitle">Recommended Treatment Solutions</h4>
+            <div class="remedies-grid">
+              <!-- Chemical Remedies -->
+              <div class="remedy-card chemical">
+                <strong data-translate="lblChemicalRemedyTitle">Commercial Pesticides & Fungicides</strong>
+                <ul id="diag-chemical">
+                  <!-- Chemicals populated by JS -->
+                </ul>
+              </div>
+
+              <!-- Organic Remedies -->
+              <div class="remedy-card organic">
+                <strong data-translate="lblOrganicRemedyTitle">Organic Medicines & Formulations</strong>
+                <ul id="diag-organic">
+                  <!-- Organic remedies populated by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crop Essentials -->
+      <section class="essentials" id="essentials" aria-labelledby="essentials-title">
+        <div class="section-heading compact">
+          <p class="eyebrow" data-translate="essentialsEyebrow">Orchard Establishment</p>
+          <h2 id="essentials-title" data-translate="essentialsTitle">Foundations of High-Density Planting</h2>
+        </div>
+
+        <div class="card-grid four">
+          <article class="info-card">
+            <span class="card-kicker">01</span>
+            <h3 data-translate="card1Title">Site & Planting Spacing</h3>
+            <p data-translate="card1Desc">
+              Select arid/semi-arid regions with <1000mm rainfall. Spacing: 4.5m x 3.0m (740 trees/ha) for Bhagwa, 5m x 4/5m for Ganesh. High-density hedge rows at 4.5m x 2.0m (1110 trees/ha) optimize early yields.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="card-kicker">02</span>
+            <h3 data-translate="card2Title">Disinfected Pit Preparation</h3>
+            <p data-translate="card2Desc">
+              Dig pits (1m³) or trenches (0.75m width x 0.75m depth) in April/May for solarization. Treat with Carbaryl 50g/pit or Chlorpyriphos 0.4%. Fill with 1:1 soil & sand/murrum, and 10-12kg disinfected compost mixture (FYM, neem cake, Trichoderma, Pseudomonas, PSB).
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="card-kicker">03</span>
+            <h3 data-translate="card3Title">High-Tech Drip Setup</h3>
+            <p data-translate="card3Desc">
+              Use on-line drip systems: 1 emitter (15cm away) for 6-12 months; 2 emitters for 2-3 years; 4-6 emitters on 2 laterals after the 3rd year. Apply organic or LLDPE plastic mulch to conserve soil moisture.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="card-kicker">04</span>
+            <h3 data-translate="card4Title">Canopy & Tool Hygiene</h3>
+            <p data-translate="card4Desc">
+              Train 3-4 strong stems after 6-9 months; clear shoots up to 30-60cm. Disinfect pruning tools with 2.5% Sodium Hypochlorite after every tree. Paint cut ends with 10% Bordeaux paste (add 50ml/L neem oil in monsoons).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Soil & Region Advisor Section -->
+      <section class="advisor-section" id="soil-advisor" aria-labelledby="advisor-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="advisorEyebrow">Soil & Region Match</p>
+          <h2 id="advisor-title" data-translate="advisorTitle">Geographic Disease Risk & Soil Suitability Advisor</h2>
+          <p data-translate="advisorDesc">
+            Input your farm's geographical state and soil type to check regional disease vulnerability warnings and get specific structural modifications to optimize pomegranate health.
+          </p>
+        </div>
+
+        <div class="advisor-grid">
+          <!-- Form -->
+          <form class="advisor-form-card" id="advisor-form">
+            <label>
+              <span data-translate="lblPlantationState">Plantation Region (State)</span>
+              <select id="advisor-state">
+                <option value="maharashtra">Maharashtra</option>
+                <option value="karnataka">Karnataka</option>
+                <option value="gujarat">Gujarat</option>
+                <option value="rajasthan">Rajasthan</option>
+                <option value="andhra">Andhra Pradesh / Telangana</option>
+                <option value="other">Other Regions</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-translate="lblSoilType">Soil Type</span>
+              <select id="advisor-soil">
+                <option value="sandy_loam">Sandy Loam / Light Soils (Preferred)</option>
+                <option value="clay_loam">Clay Loam (Moderate Drainage)</option>
+                <option value="black_cotton">Black Cotton / Heavy Soils (High Risk)</option>
+                <option value="rocky">Rocky / Gravelly Soils</option>
+              </select>
+            </label>
+
+            <button type="submit" class="button primary" data-translate="btnEvaluateSuitability">Evaluate Suitability</button>
+          </form>
+
+          <!-- Advisor Outcome -->
+          <div class="advisor-result-panel" id="advisor-result-panel">
+            <div class="advisor-result-header">
+              <div>
+                <span class="result-label" data-translate="lblSuitabilityResult">Advisor Analysis</span>
+                <h3 data-translate="titleSuitabilityReport">Soil & Regional Recommendation</h3>
+              </div>
+              <div class="compatibility-badge" id="advisor-badge">
+                <span class="percent" id="advisor-percent">95%</span>
+                <span class="lbl" data-translate="lblScore">Score</span>
+              </div>
+            </div>
+
+            <!-- Disease Alerts -->
+            <div class="advisor-feedback-box alert-box" id="advisor-disease-box">
+              <strong data-translate="lblRegionalDiseaseAlert">Regional Disease Vulnerability Alert</strong>
+              <p id="advisor-disease-desc">Disease vulnerability logs...</p>
+            </div>
+
+            <!-- Soil Suggestions -->
+            <div class="advisor-feedback-box" id="advisor-soil-box">
+              <strong data-translate="lblSoilLayoutAdvice">Soil Layout & Drainage Modification</strong>
+              <p id="advisor-soil-desc">Soil layout advice logs...</p>
+            </div>
+
+            <!-- Crop Suitability Suggestions -->
+            <div class="advisor-feedback-box" id="advisor-crop-box">
+              <strong data-translate="lblCropSuitabilityTitle">Varietal & Crop Regulation Suitability</strong>
+              <p id="advisor-crop-desc">Crop regulation recommendations...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crop Calendar -->
+      <section class="calendar-section" id="calendar" aria-labelledby="calendar-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="calendarEyebrow">Crop Regulation</p>
+          <h2 id="calendar-title" data-translate="calendarTitle">Bahar Regulation & Seasonal Timings</h2>
+          <p data-translate="calendarDesc">
+            <strong>Critical blight rule:</strong> In bacterial blight-prone regions, only <strong>Hasta Bahar</strong> or late Hasta should be taken (regulated in Sep-Oct, harvesting in Mar-May) to utilize dry weather. In disease-free zones, growers can select Ambia or Mrig Bahar. Take only one crop per year to prevent pest build-up and maintain tree vigor.
+          </p>
+        </div>
+
+        <div class="season-tabs" role="tablist" aria-label="Pomegranate season calendar">
+          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-season="ambia" data-translate="tabAmbia">Ambia Bahar</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-season="mrig" data-translate="tabMrig">Mrig Bahar</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-season="hasta" data-translate="tabHasta">Hasta Bahar</button>
+        </div>
+
+        <div class="timeline" data-season-panel>
+          <article>
+            <span data-translate="phaseFlowering">Flowering & Crop Initiation</span>
+            <strong data-season-flower>Jan-Feb</strong>
+            <p data-translate="phaseFloweringDesc">Defoliate with Ethrel 39% SC @ 2-2.5ml/L + DAP @ 5g/L. Apply bio-agents (A. niger AN27 + Mycorrhiza @ 1kg/acre) in the soil. Conduct light pruning (top 10-15cm) and immediately spray 1% Bordeaux mixture.</p>
+          </article>
+          <article>
+            <span data-translate="phaseFruiting">Fruit Development</span>
+            <strong data-season-fruit>Mar-Jun</strong>
+            <p data-translate="phaseFruitingDesc">Maintain consistent drip irrigation matching seasonal peaks. Thin overcrowded clusters. Apply post-bloom foliar sprays of Potassium Nitrate to increase fruit size and spray micronutrients (ZnSO4 @ 0.3% + MnSO4 @ 0.6%).</p>
+          </article>
+          <article>
+            <span data-translate="phaseHarvest">Harvest & Post-Harvest</span>
+            <strong data-season-harvest>Jul-Sep</strong>
+            <p data-translate="phaseHarvestDesc">Harvest mature fruits carefully to prevent puncture. Sort export-grade fruits. Clean crates and tools. Initiate a 3-4 months rest period, apply organic manures, and perform main pruning of diseased/dry twigs.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Water and Nutrient Tables -->
+      <section id="tables" aria-labelledby="tables-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="tablesEyebrow">Orchard Guidelines</p>
+          <h2 id="tables-title" data-translate="tablesTitle">Water & Nutrient Dosing Tables</h2>
+          <p data-translate="tablesDesc">
+            Detailed water and fertilizer schedules verified by ICAR-NRCP. Adjust doses based on local soil tests.
+          </p>
+        </div>
+
+        <div class="orchard-data-container">
+          <h3 class="data-section-title" data-translate="tableWaterTitle">Peak Water Requirements (Litres/Day per Tree)</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th data-translate="thBaharSeason">Bahar Season</th>
+                  <th data-translate="thGrowthPhase">Key Growth Phase</th>
+                  <th data-translate="thAge1">Tree Age: 1 Yr</th>
+                  <th data-translate="thAge2">Tree Age: 2 Yrs</th>
+                  <th data-translate="thAge3">Tree Age: 3 Yrs</th>
+                  <th data-translate="thAge4">Tree Age: 4 Yrs</th>
+                  <th data-translate="thAge5">Tree Age: 5+ Yrs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-translate="rowAmbia">Ambia Bahar</strong></td>
+                  <td data-translate="cellAmbiaPhase">April - June (Summer Peak)</td>
+                  <td>5 - 6 L</td>
+                  <td>18 - 20 L</td>
+                  <td>33 - 36 L</td>
+                  <td>51 - 56 L</td>
+                  <td>65 - 70 L</td>
+                </tr>
+                <tr>
+                  <td><strong data-translate="rowHasta">Hasta Bahar</strong></td>
+                  <td data-translate="cellHastaPhase">Feb - March (Peak Fruiting)</td>
+                  <td>4 - 6 L</td>
+                  <td>11 - 12 L</td>
+                  <td>23 - 25 L</td>
+                  <td>35 - 41 L</td>
+                  <td>44 - 52 L</td>
+                </tr>
+                <tr>
+                  <td><strong data-translate="rowMrig">Mrig Bahar</strong></td>
+                  <td data-translate="cellMrigPhase">July - September (Monsoon)</td>
+                  <td>2 - 3 L</td>
+                  <td>6 - 9 L</td>
+                  <td>10 - 18 L</td>
+                  <td>16 - 27 L</td>
+                  <td>22 - 34 L</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="data-section-title" data-translate="tableNutrientTitle">Annual Macro-Nutrient Dosing per Tree</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th data-translate="thTreeAge">Tree Age (Years)</th>
+                  <th data-translate="thFYM">FYM Organic (Kg)</th>
+                  <th data-translate="thNitrogen">Nitrogen (g) / Urea (g)</th>
+                  <th data-translate="thPhosphorus">Phosphorus P₂O₅ (g) / SSP (g)</th>
+                  <th data-translate="thPotassium">Potassium K₂O (g) / MOP (g)</th>
+                  <th data-translate="thDosingStrategy">Dosing Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-translate="rowYr1">1 Year</strong></td>
+                  <td>10 kg</td>
+                  <td>250g / 540g</td>
+                  <td>125g / 780g</td>
+                  <td>125g / 210g</td>
+                  <td rowspan="3" data-translate="cellDoseStrategy1">Apply 1/4th of Nitrogen and full Phosphorus and Potassium immediately after harvest during the rest period. Apply the remaining Nitrogen in 2-3 equal splits at 1-month intervals post-bloom.</td>
+                </tr>
+                <tr>
+                  <td><strong data-translate="rowYr2">2 Years</strong></td>
+                  <td>20 kg</td>
+                  <td>250g / 540g</td>
+                  <td>125g / 780g</td>
+                  <td>125g / 210g</td>
+                </tr>
+                <tr>
+                  <td><strong data-translate="rowYr3">3 Years</strong></td>
+                  <td>30 kg</td>
+                  <td>500g / 1090g</td>
+                  <td>125g / 780g</td>
+                  <td>125g / 210g</td>
+                </tr>
+                <tr>
+                  <td><strong data-translate="rowYr4">4 Years</strong></td>
+                  <td>40 kg</td>
+                  <td>500g / 1090g</td>
+                  <td>125g / 780g</td>
+                  <td>250g / 420g</td>
+                  <td rowspan="2" data-translate="cellDoseStrategy2">Foliar spray of Potassium Nitrate (1.48 - 2.25 kg K2O/acre) post-bloom is highly recommended to improve fruit size and reduce cracking.</td>
+                </tr>
+                <tr>
+                  <td><strong data-translate="rowYr5">5+ Years</strong></td>
+                  <td>50 kg</td>
+                  <td>625g / 1360g</td>
+                  <td>250g / 1560g</td>
+                  <td>250g / 420g</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disease and Pest Watch -->
+      <section class="protection" id="protection" aria-labelledby="protection-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="protectionEyebrow">Integrated Pest & Disease Management (IDIPM)</p>
+          <h2 id="protection-title" data-translate="protectionTitle">Bacterial Blight & Wilt Management Protocols</h2>
+          <p data-translate="protectionDesc">
+            Correct and early diagnosis is key. Follow the established ICAR-NRCP protocols to protect orchard health.
+          </p>
+        </div>
+
+        <div class="watch-list">
+          <article class="watch-card">
+            <div>
+              <span class="status-dot red"></span>
+              <h3 data-translate="watchBBDTitle">Bacterial Blight (BBD / Oily Spot)</h3>
+            </div>
+            <p data-translate="watchBBDDesc">
+              <strong>Symptoms:</strong> Water-soaked oily spots on leaf underside turning brownish-black with a chlorotic yellow halo. Dark L/Y-shaped cracking on fruits. White shiny ooze after rain.<br />
+              <strong>BBD Six-Step Eradication:</strong><br />
+              1. <em>Main Pruning:</em> Dec-Feb. Paste cuts with 10% Bordeaux paste.<br />
+              2. <em>Rest protection:</em> Apply FYM, bio-agents & copper sprays at 15-day intervals.<br />
+              3. <em>Stress induction:</em> Stop irrigation in mid-March to induce 100% natural defoliation.<br />
+              4. <em>Solarization:</em> Expose naked defoliated branches to sun for 15-20 days to kill nodal bacteria.<br />
+              5. <em>Light pruning:</em> Prune top 8-10 inches, apply Bordeaux paste.<br />
+              6. <em>IDIPM spray:</em> Spray Streptocycline @ 0.5g/L + COC @ 2.5g/L or Bronopol 95% @ 0.5g/L + Captan 50% WP @ 3g/L.
+            </p>
+          </article>
+          <article class="watch-card">
+            <div>
+              <span class="status-dot amber"></span>
+              <h3 data-translate="watchWiltTitle">Wilt Complex (Ceratocystis fimbriata)</h3>
+            </div>
+            <p data-translate="watchWiltDesc">
+              <strong>Symptoms:</strong> Foliar yellowing/drooping on a single branch progressing to the whole tree. Roots and lower stems show greyish-brown-black wood discoloration.<br />
+              <strong>Management:</strong> Use solarized soil potting mixtures, plant on raised beds, and apply <em>Aspergillus niger</em> AN27 + Mycorrhiza @ 1kg/acre. At first symptoms, isolate with a 3-4ft trench and drench root zone with Propiconazole 25 EC @ 2ml/L + Chlorpyriphos 20 EC @ 2ml/L (5-10L/tree). Uproot trees with >25% canopy loss and sterilize pits using Formaldehyde solution (formalin).
+            </p>
+          </article>
+          <article class="watch-card">
+            <div>
+              <span class="status-dot green"></span>
+              <h3 data-translate="watchBorersTitle">Fruit, Stem, & Shot-hole Borers</h3>
+            </div>
+            <p data-translate="watchBorersDesc">
+              <strong>Fruit Borer (Deudorix isocrates):</strong> Bores holes in fruits, causing frass excretion. Prevent by clipping flower calyxes after pollination, releasing Trichogramma cards, bagging 30-40 days old fruit, and spraying Deltamethrin or Spinosad.<br />
+              <strong>Stem & Shot-hole Borers:</strong> Grubs tunnel into stems (indicated by sawdust). Pasting stems from base to 1.5-2ft twice a year with: 10L water + 4kg red soil + 20ml Chlorpyriphos + 25g COC. Inject dichlorvos 76 EC @ 8-10ml/L in active tunnels and seal with mud.
+            </p>
+          </article>
+          <article class="watch-card">
+            <div>
+              <span class="status-dot blue"></span>
+              <h3 data-translate="watchSuckingTitle">Sucking Pests & Fruit Piercing Moths</h3>
+            </div>
+            <p data-translate="watchSuckingDesc">
+              <strong>Thrips, Aphids, & Mites:</strong> Cause leaf curling, scarring on fruits. Install sticky traps, spray neem oil + karanj oil (3+3 ml/L). Spray chemicals (Acetamiprid, Thiamethoxam) in the evening to protect honeybees. Acaricides (Fenazaquin, Spiromesifen) control mites in dry spells.<br />
+              <strong>Fruit Piercing Moths:</strong> Active Aug-Oct. Pierce Mrig fruits at night. Avoid Mrig bahar in endemic areas, remove host weeds (Tinospora), use light traps, and hang bucket traps with poisoned banana/papaya.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Market Ready / Export -->
+      <section class="market" id="market" aria-labelledby="market-title">
+        <div class="market-content">
+          <div>
+            <p class="eyebrow" data-translate="marketEyebrow">Export Standards</p>
+            <h2 id="market-title" data-translate="marketTitle">APEDA AnarNet Traceability System</h2>
+            <p data-translate="marketDesc1">
+              Exporting to premium markets like the European Union requires strict compliance with food safety and phytosanitary rules. Exporters must register farms with the State Horticulture Department to trace pesticide residues via the <strong>AnarNet</strong> system.
+            </p>
+            <p data-translate="marketDesc2">
+              Harvested fruits must pass residue testing (checking 200+ pesticides for MRL compliance). Pack houses must maintain unidirectional workflows (complete isolation between holding, sorting/grading, inspection, and quarantine areas) to prevent cross-contamination.
+            </p>
+          </div>
+          <div class="grade-board" aria-label="Export grading checkpoints">
+            <div>
+              <strong data-translate="gradeResidueTitle">Residue Free</strong>
+              <span data-translate="gradeResidueDesc">Comply with EU Maximum Residue Limits (MRLs). Testing of soil, water, and fruit is monitored by National Referral Labs.</span>
+            </div>
+            <div>
+              <strong data-translate="gradeTraceTitle">Traceability</strong>
+              <span data-translate="gradeTraceDesc">AnarNet registration traces fruit back to the individual farm block. Phytosanitary certificate (PSC) is mandatory.</span>
+            </div>
+            <div>
+              <strong data-translate="gradeSOPTitle">Pack House SOP</strong>
+              <span data-translate="gradeSOPDesc">Approved pack houses use insect-proof nets, traps (fruit fly, thrips), and separate quarantined storage areas.</span>
+            </div>
+            <div>
+              <strong data-translate="gradeQualityTitle">Grading & Quality</strong>
+              <span data-translate="gradeQualityDesc">Bhagwa variety is highly preferred. Sort by size (uniform lots), select deep red, soft-seeded fruits, and reject cracked skins.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-translate="contactEyebrow">Farmer Support</p>
+          <h2 id="contact-title" data-translate="contactTitle">Orchard Guidance Message Builder</h2>
+          <p data-translate="contactDesc">
+            Use this interactive tool to compose a detailed diagnostic message containing crop age, symptoms, and farming practices before contacting your local horticulture officer or export buyer.
+          </p>
+        </div>
+
+        <form class="contact-form" data-contact-form>
+          <label>
+            <span data-translate="lblFarmerName">Farmer Name</span>
+            <input type="text" name="name" placeholder="Enter name" required id="f-name" />
+          </label>
+          <label>
+            <span data-translate="lblFarmerLocation">Village or District</span>
+            <input type="text" name="location" placeholder="Enter location" required id="f-loc" />
+          </label>
+          <label>
+            <span data-translate="lblFarmerNeed">Farm Need</span>
+            <select name="need" id="f-need">
+              <option value="bbd" data-translate="optNeedBBD">BBD Disease / Pest Diagnosis</option>
+              <option value="fert" data-translate="optNeedFert">Fertigation & Micronutrient Advice</option>
+              <option value="export" data-translate="optNeedExport">AnarNet Farm Registration & Export Support</option>
+              <option value="setup" data-translate="optNeedSetup">New High-Density Plantation Setup</option>
+            </select>
+          </label>
+          <label class="message-field">
+            <span data-translate="lblFarmerMsg">Message details</span>
+            <textarea name="message" rows="4" placeholder="Describe crop variety, age (months), watering frequency, exact symptoms, and recent pesticide or fertilizer applications..." id="f-msg"></textarea>
+          </label>
+          <button class="button primary" type="submit" data-translate="btnPrepareMsg">Prepare Copy-Ready Message</button>
+          <p class="form-note" data-form-note></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong data-translate="footerBrand">Pomegranate Export Hub</strong>
+        <p data-translate="footerDesc">
+          Farming guidance is based on ICAR-National Research Centre on Pomegranate (ICAR-NRCP), Solapur and National Institute of Agricultural Extension Management (MANAGE), Hyderabad publications (2022). Always confirm chemical concentrations and local disease warnings with local horticulture officials.
+        </p>
+      </div>
+      <div class="source-links">
+        <a href="https://nrcpomegranate.icar.gov.in" target="_blank" rel="noreferrer" data-translate="linkNRCP">ICAR-NRCP Solapur Portal</a>
+        <a href="https://agritech.tnau.ac.in/horticulture/horti_fruits_pomegranate.html" target="_blank" rel="noreferrer" data-translate="linkTNAU">TNAU Agritech Portal</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
